@@ -1,0 +1,30 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.mt8167.rc",
+    src: "init.mt8167.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.mt8167.usb.rc",
+    src: "init.mt8167.usb.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+sh_binary {
+    name: "lidar-zigbee",
+    src: "lidar-zigbee.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "lidar-btmac",
+    src: "lidar-btmac.sh",
+    vendor: true,
+}

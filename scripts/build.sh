@@ -65,6 +65,7 @@ device_name() {
     checkers) echo "Echo Show 5 (1st gen)" ;;
     athena) echo "Echo Show 8 (2nd gen)" ;;
     donut) echo "Echo Dot (3rd gen)" ;;
+    lidar) echo "Echo Plus (2nd gen)" ;;
   esac
 }
 
@@ -87,7 +88,10 @@ BISCUIT_RELEASE="${BISCUIT_RELEASE:-$(release_version)}"
 
 DEVICE="$DEVICE" "$REPO_ROOT/scripts/stage-tree.sh"
 
-if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+# IN_CONTAINER=1 builds right here, for a host where the whole repository
+# already runs inside a build container with limits of its own.
+IN_CONTAINER="${IN_CONTAINER:-0}"
+if [[ "$IN_CONTAINER" != 1 ]] && ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "ERROR: Docker image '$IMAGE' not found." >&2
   echo "Build it first:" >&2
   echo "  docker build -t $IMAGE -f $REPO_ROOT/docker/lineage-18.1.Dockerfile $REPO_ROOT/docker/" >&2
@@ -95,22 +99,7 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
 fi
 
 mkdir -p "$CCACHE_DIR"
-docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
-
-# The tree is mounted at the same path as on the host, so paths in the build
-# output and in error messages match the host's.
-docker run -d \
-  --name "$CONTAINER" \
-  --cpus "$BUILD_CPUS" \
-  --cpu-shares 256 \
-  --memory "$BUILD_MEMORY" \
-  --memory-swap "$BUILD_MEMORY" \
-  --oom-score-adj 500 \
-  -v "$REPO_ROOT:$REPO_ROOT" \
-  -v "$WORKSPACE_DIR:$WORKSPACE_DIR" \
-  -w "$TREE" \
-  "$IMAGE" \
-  bash -lc "
+BUILD_COMMANDS="
     set -e
     # Lowest CPU priority for the shell and everything the build starts, so
     # the host's own work, such as an SSH session, runs first.
@@ -134,6 +123,28 @@ docker run -d \
     if [ '$CLEAN' = 1 ]; then m installclean; fi
     m -j'$BUILD_JOBS' '$BUILD_TARGET'
   "
+
+if [[ "$IN_CONTAINER" == 1 ]]; then
+  cd "$TREE"
+  exec bash -lc "$BUILD_COMMANDS"
+fi
+
+docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+
+# The tree is mounted at the same path as on the host, so paths in the build
+# output and in error messages match the host's.
+docker run -d \
+  --name "$CONTAINER" \
+  --cpus "$BUILD_CPUS" \
+  --cpu-shares 256 \
+  --memory "$BUILD_MEMORY" \
+  --memory-swap "$BUILD_MEMORY" \
+  --oom-score-adj 500 \
+  -v "$REPO_ROOT:$REPO_ROOT" \
+  -v "$WORKSPACE_DIR:$WORKSPACE_DIR" \
+  -w "$TREE" \
+  "$IMAGE" \
+  bash -lc "$BUILD_COMMANDS"
 
 echo "Started $CONTAINER ($BUILD_TARGET, $LUNCH_TARGET, release $BISCUIT_RELEASE$([[ $CLEAN = 1 ]] && echo ", clean"))."
 echo "Limits: $BUILD_CPUS CPUs, $BUILD_MEMORY memory without swap, $BUILD_JOBS jobs, $BUILD_HIGHMEM_JOBS for metalava."

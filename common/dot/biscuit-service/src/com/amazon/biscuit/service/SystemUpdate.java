@@ -66,7 +66,7 @@ final class SystemUpdate {
     static final String INSTALL = "com.amazon.biscuit.service.SYSTEM_UPDATE_INSTALL";
 
     private static final String RELEASES =
-            "https://api.github.com/repos/jxlarrea/lineageos-echo-kiosk-satellite/releases?per_page=100";
+            "https://api.github.com/repos/TRusselo/lineageos-echo-plus-2-kiosk-satellite/releases?per_page=100";
     // Another releases list in GitHub's format, to test an update before it
     // is published. The release signature is checked all the same.
     private static final String RELEASES_PROPERTY = "persist.biscuit.ota.releases";

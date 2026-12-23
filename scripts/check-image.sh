@@ -14,8 +14,8 @@ DEVICE="${DEVICE:-}"
 OUT="$TREE/out/target/product/$DEVICE"
 
 case "$DEVICE" in
-  biscuit|donut|crown|cronos|checkers|athena) ;;
-  *) echo "ERROR: set DEVICE to biscuit, donut, crown, cronos, checkers or athena" >&2; exit 2 ;;
+  biscuit|donut|lidar|crown|cronos|checkers|athena) ;;
+  *) echo "ERROR: set DEVICE to biscuit, donut, lidar, crown, cronos, checkers or athena" >&2; exit 2 ;;
 esac
 
 TARGET_FILES="${1:-$(ls "$OUT"/obj/PACKAGING/target_files_intermediates/lineage_"$DEVICE"-target_files-*.zip 2>/dev/null | head -n 1)}"
@@ -112,7 +112,7 @@ SHOW_PARTS=(
   "etc/echo-ota/"
 )
 
-if [[ "$DEVICE" == biscuit || "$DEVICE" == donut ]]; then
+if [[ "$DEVICE" == biscuit || "$DEVICE" == donut || "$DEVICE" == lidar ]]; then
   must_have "${DOT_PARTS[@]}"
   must_not_have "${SHOW_PARTS[@]}"
   RELEASE_PROP_NAME=ro.biscuit.release
@@ -187,7 +187,7 @@ case "$DEVICE" in
   athena) must_have "${ATHENA_PARTS[@]}"; must_not_have "${AMZNAEC_PARTS[@]}" ;;
   biscuit) must_not_have "${ATHENA_PARTS[@]}" ;;
   # The Echo Dot (3rd gen) has the MT7668's Bluetooth module too.
-  donut) for part in "${ATHENA_PARTS[@]}"; do
+  donut|lidar) for part in "${ATHENA_PARTS[@]}"; do
       [[ "$part" == *btmtksdio* ]] || must_not_have "$part"
     done ;;
   *) must_have "${AMZNAEC_PARTS[@]}"; must_not_have "${ATHENA_PARTS[@]}" ;;
@@ -265,7 +265,7 @@ case "$DEVICE" in
     wrapper_has_asr_capture && fail "the audio HAL wrapper has the Echo Show 8's ASR capture"
     boot_animation 480
     ;;
-  biscuit|donut)
+  biscuit|donut|lidar)
     # The recovery partition holds the TWRP the unlock installed. The zip
     # writes the boot and system partitions of the slot TWRP booted on,
     # through TWRP's links, and nothing else. The image carries nothing that
@@ -283,7 +283,7 @@ case "$DEVICE" in
     # The build leaves a copy of its recovery image in vendor/etc, which
     # nothing installs: the script that would is not in the image.
     must_not_have "(.*/)?install-recovery\.sh$" "(.*/)?recovery-from-boot\.p$"
-    if [[ "$DEVICE" == donut ]]; then
+    if [[ "$DEVICE" == donut || "$DEVICE" == lidar ]]; then
       unzip -p "$TARGET_FILES" SYSTEM/vendor/etc/init/hw/init.mt8167.rc |
         grep -A1 '^service vendor_flash_recovery /system/bin/true' | grep -q override ||
         fail "init does not turn off vendor_flash_recovery"
@@ -291,9 +291,22 @@ case "$DEVICE" in
       # the zip always writes.
       grep -q '^VENDOR/' <<<"$FILES" && fail "has a vendor image, but the Dot has no vendor partition"
       unzip -Z1 "$OTA" | grep -q '^vendor' && fail "the OTA zip has a vendor image"
-      must_have "vendor/lib/hw/audio\.primary\.donut\.so$" "vendor/lib/hw/sensors\.biscuit\.so$" \
+      must_have "vendor/lib/hw/audio\.primary\.$DEVICE\.so$" "vendor/lib/hw/sensors\.biscuit\.so$" \
         "lib/modules/wlan_mt76x8_sdio\.ko$" "bin/biscuit-ledd$"
       expect prop ro.biscuit.ota.dir /data/biscuit-ota
+    fi
+    if [[ "$DEVICE" == lidar ]]; then
+      must_have "lib/modules/wlan_mt76x8_sdio_prealloc\.ko$" "lib/modules/btmtksdio\.ko$" \
+        "vendor/bin/lidar-zigbee$" "vendor/bin/lidar-btmac$"
+      # Its own calibration, not another Echo's.
+      while IFS=: read -r source destination sha size; do
+        [[ -z "$source" || "$source" == \#* ]] && continue
+        [[ "$(unzip -p "$TARGET_FILES" "SYSTEM/$destination" | sha256sum | cut -d' ' -f1)" == "$sha" ]] ||
+          fail "$destination is not the one in blobs/lidar/radio.txt"
+      done <"$REPO_ROOT/blobs/lidar/radio.txt"
+      # The boot image carries the packed kernel release as it is.
+      python3 "$REPO_ROOT/scripts/check-lidar-boot.py" "$OTA" "$TREE/vendor/amazon/lidar/kernel" ||
+        fail "the boot image is not the one lidar's bootloader starts"
     fi
     must_not_have "media/wallpaper\.png$"
     expect default_prop ro.config.wallpaper ""

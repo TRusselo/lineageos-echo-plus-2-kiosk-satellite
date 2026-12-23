@@ -19,6 +19,7 @@ RUN apt-get update \
     g++-multilib \
     gcc-multilib \
     git \
+    git-lfs \
     gnupg \
     gperf \
     imagemagick \
@@ -36,6 +37,7 @@ RUN apt-get update \
     libxml2 \
     libxml2-utils \
     lzop \
+    p7zip-full \
     pngcrush \
     python-is-python3 \
     python3 \

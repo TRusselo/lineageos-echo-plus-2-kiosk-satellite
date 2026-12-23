@@ -15,8 +15,8 @@ inherits() {
 
 inherits biscuit | grep -q 'vendor/kiosk-satellite/config/common.mk' || fail "biscuit does not inherit common.mk"
 ! inherits biscuit | grep -q 'vendor/kiosk-satellite/config/show.mk' || fail "biscuit inherits the Echo Shows' show.mk"
-! grep -rq 'kiosk-satellite/config/show.mk' device/biscuit device/donut common/dot common/config/dot.mk \
-    sources/device/amazon/biscuit sources/device/amazon/donut || fail "a Dot's layer pulls in show.mk"
+! grep -rq 'kiosk-satellite/config/show.mk' device/biscuit device/donut device/lidar common/dot common/config/dot.mk \
+    sources/device/amazon/biscuit sources/device/amazon/donut sources/device/amazon/lidar || fail "a Dot's layer pulls in show.mk"
 
 # Both Echo Dots inherit dot.mk through their own device layer, and no Echo
 # Show does. The Echo Dot (3rd gen) has a device tree of its own in sources/.
@@ -24,7 +24,11 @@ DONUT_MK=sources/device/amazon/donut/lineage_donut.mk
 grep -q 'vendor/kiosk-satellite/config/common.mk' "$DONUT_MK" || fail "donut does not inherit common.mk"
 grep -q 'device/kiosk-satellite/donut/device.mk' "$DONUT_MK" || fail "donut does not inherit its device layer"
 ! grep -q -E 'kiosk-satellite/(config/show.mk|biscuit|athena|crown|cronos|checkers)' "$DONUT_MK" || fail "donut inherits another Echo's layer"
-for dot in biscuit donut; do
+LIDAR_MK=sources/device/amazon/lidar/lineage_lidar.mk
+grep -q 'vendor/kiosk-satellite/config/common.mk' "$LIDAR_MK" || fail "lidar does not inherit common.mk"
+grep -q 'device/kiosk-satellite/lidar/device.mk' "$LIDAR_MK" || fail "lidar does not inherit its device layer"
+! grep -rq -E '(device|vendor)/amazon/donut|kiosk-satellite/donut' sources/device/amazon/lidar device/lidar || fail "lidar inherits the Echo Dot's tree"
+for dot in biscuit donut lidar; do
   grep -q 'vendor/kiosk-satellite/config/dot.mk' "device/$dot/device.mk" || fail "$dot does not inherit dot.mk"
 done
 ! grep -rq 'kiosk-satellite/config/dot.mk' device/crown device/cronos device/checkers device/athena \

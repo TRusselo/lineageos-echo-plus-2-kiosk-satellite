@@ -6,18 +6,8 @@
   </picture>
 </h1>
 
-<p align="center">
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=checkers"><img src="https://kiosksatellite.com/badges/echo/checkers.svg" alt="Echo Show 5 (1st gen) release"></a>    
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=cronos"><img src="https://kiosksatellite.com/badges/echo/cronos.svg" alt="Echo Show 5 (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=crown"><img src="https://kiosksatellite.com/badges/echo/crown.svg" alt="Echo Show 8 (1st gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=athena"><img src="https://kiosksatellite.com/badges/echo/athena.svg" alt="Echo Show 8 (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=biscuit"><img src="https://kiosksatellite.com/badges/echo/biscuit.svg" alt="Echo Dot (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=donut"><img src="https://kiosksatellite.com/badges/echo/donut.svg" alt="Echo Dot (3rd gen) release"></a>
-</p>
-
-<p align="center">
-<a href="https://buymeacoffee.com/jxlarrea"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
-</p>
+> [!NOTE]
+> This is the **Echo Plus (2nd gen)** (`lidar`) port of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite). Start with [its guide](docs/echo-plus-2nd-gen.md). For every other Echo, use jxlarrea's repository and its releases. The rest of this page is from there.
 
 LineageOS 18.1 (Android 11) images for Amazon Echo devices, tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Echo Shows run the full Kiosk Satellite experience on their screens. The Echo Dot has no screen, so it runs Kiosk Satellite headless as a voice satellite, intercom and speaker. The images for the MT8163 Echos are built from one shared base, [R0rt1z2](https://github.com/R0rt1z2)'s LineageOS 18.1 port in [amazon-oss](https://github.com/amazon-oss). The Echo Show 8 (2nd gen) has a different chip and runs this repository's own port. Every image has the Kiosk Satellite Edition layer on top.
 
@@ -27,6 +17,7 @@ LineageOS 18.1 (Android 11) images for Amazon Echo devices, tuned to run [Kiosk 
 | --- | --- | --- |
 | [Echo Dot (2nd gen)](docs/echo-dot.md) | `biscuit` | RS03QR |
 | [Echo Dot (3rd gen)](docs/echo-dot-3rd-gen.md) | `donut` | D9N29T |
+| [Echo Plus (2nd gen)](docs/echo-plus-2nd-gen.md) | `lidar` | L9D29R |
 | [Echo Show 5 (1st gen)](docs/echo-show-5-1st-gen.md) | `checkers` | H23K37 |
 | [Echo Show 5 (2nd gen)](docs/echo-show-5.md) | `cronos` | C76N8S |
 | [Echo Show 8 (1st gen)](docs/echo-show-8.md) | `crown` | C7H6N3 |

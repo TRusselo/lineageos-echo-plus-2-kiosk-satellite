@@ -1,0 +1,10 @@
+# source:destination:sha256:size
+# The MT7668 Wi-Fi and Bluetooth firmware, calibration and settings from
+# Fire OS 6.5.7.1 (NS6571/6208) on the Echo Plus (2nd gen). The drivers load
+# them from /vendor/firmware.
+system/vendor/firmware/EEPROM_MT7668.bin:vendor/firmware/EEPROM_MT7668.bin:438556d9fbd24257c9b0fe79c57887d2a222bb9ce4cc379d1f2d9a55dd2dedcb:1024
+system/vendor/firmware/mt7668_patch_e2_hdr.bin:vendor/firmware/mt7668_patch_e2_hdr.bin:578ccde3ba137015e4681f987e433d1b29cf5b1901ba01581083ccb765fa2228:204862
+system/vendor/firmware/TxPwrLimit_MT76x8.dat:vendor/firmware/TxPwrLimit_MT76x8.dat:f4eb54fb51f559fc8fa24750f230a71cf5cfd71808ed00d918f998edc4290c91:101302
+system/vendor/firmware/wifi.cfg:vendor/firmware/wifi.cfg:1cad60f18910c415c46b15bc0453423973dd37a1e2e207358bc14b07ad2285bf:1022
+system/vendor/firmware/WIFI_RAM_CODE2_SDIO_MT7668.bin:vendor/firmware/WIFI_RAM_CODE2_SDIO_MT7668.bin:35faff6a613fefcbe33a6f6d8df885be76c546f9e78ba8ab93056a816ad87254:51816
+system/vendor/firmware/WIFI_RAM_CODE_MT7668.bin:vendor/firmware/WIFI_RAM_CODE_MT7668.bin:9240c5182c89bdd98bda2655e01053ef8ea06afd45d61cf6ada3f11d65956e7d:459528

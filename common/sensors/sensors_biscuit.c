@@ -82,7 +82,9 @@ static void tsl2540_power(int on)
 
 static int find_lux_path(char *out, size_t out_len, int *tsl2540)
 {
-    static const char *const names[] = { "illuminance0_input", "in_illuminance0_input" };
+    static const char *const names[] = { "illuminance0_input", "in_illuminance0_input",
+        /* The Echo Plus (2nd gen)'s TSL2540 driver, whose channel has no number. */
+        "in_illuminance_input" };
     const char *fixed = IIO_DIR "/iio:device0/illuminance0_input";
     size_t n;
     *tsl2540 = 0;

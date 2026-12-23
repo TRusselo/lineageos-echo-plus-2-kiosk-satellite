@@ -50,7 +50,9 @@ finish() {
     # only the reboot after that one starts Android. Without a script TWRP
     # would wait there, so that second start gets one that reboots at once.
     # TWRP took this run's script away before it started it.
-    if [ "$DEVICE" = donut ]; then
+    # The Echo Plus (2nd gen) has the same unlock. If it does start Android at
+    # once, BiscuitService takes the script away.
+    if [ "$DEVICE" = donut ] || [ "$DEVICE" = lidar ]; then
         mkdir -p "$ORS_DIR" && echo reboot >"$ORS_DIR/openrecoveryscript"
     fi
     sync

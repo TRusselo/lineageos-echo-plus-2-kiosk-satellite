@@ -1,0 +1,5 @@
+# The kernel release the image ships, from
+# https://github.com/TRusselo/echo-plus-2-lineageos-kernel/releases:
+# release, asset, sha256
+v0.1.0 Image.gz 46c4b5eb8c80cee7e3b788eba029f0f676fee9c99dec5b55d979e6206d8238b1
+v0.1.0 modules.tar.gz 89e0af99ba527d6768f56f1ef5c8d559df61dd13a95dc5272ed48f032938c96c
