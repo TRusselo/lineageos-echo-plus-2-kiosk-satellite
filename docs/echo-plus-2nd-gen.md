@@ -44,7 +44,7 @@ On one Echo Plus (2nd gen) on 2026-12-23, with a build of the first image instal
 | adb over Wi-Fi | Connects as root, and again about 24 seconds after a restart |
 | Line out jack | Not tried |
 | Slot A | Installed after slot B, in place of Fire OS. Starts, with the Wi-Fi, Kiosk Satellite and the Zigbee network as they were |
-| System updates | Not tried |
+| System updates | Updated over the air from a development build to 2026.12.1, both slots, in about 6 minutes. The Wi-Fi, Kiosk Satellite and the Zigbee network stayed as they were. From one release to the next not tried |
 
 ## Names that say biscuit
 
