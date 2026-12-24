@@ -145,7 +145,8 @@ PRODUCT_COPY_FILES += \
 
 # Zigbee: starts the radio's own firmware (init/lidar-zigbee.sh).
 PRODUCT_PACKAGES += \
-    lidar-zigbee
+    lidar-zigbee \
+    lidar-zigbeed
 
 # USB
 PRODUCT_PACKAGES += \

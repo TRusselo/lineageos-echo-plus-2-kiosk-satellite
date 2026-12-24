@@ -50,6 +50,13 @@ service lidar-zigbee /vendor/bin/lidar-zigbee
     group root
     oneshot
 
+# Lets apps ask the radio to pair, to leave its network and for its state.
+service lidar-zigbeed /vendor/bin/lidar-zigbeed
+    class late_start
+    user root
+    group root
+    socket lidar_zigbee stream 0666 root system
+
 on boot
     # adb over the network, as on the other Echos.
     setprop service.adb.tcp.port 5555
