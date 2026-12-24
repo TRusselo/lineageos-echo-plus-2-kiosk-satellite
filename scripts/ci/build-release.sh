@@ -16,6 +16,9 @@ git clone -q "$START" "$WORK/repo"
 cd "$WORK/repo"
 git config user.name "$(git -C "$START" config user.name)"
 git config user.email "$(git -C "$START" config user.email)"
+# Edits made on GitHub itself. Without them the release could not be pushed.
+git fetch -q "https://github.com/${GITHUB_REPO:-TRusselo/lineageos-echo-plus-2-kiosk-satellite}.git" main
+git merge -q --no-edit FETCH_HEAD
 status=0
 scripts/ci/follow-upstream.sh || status=$?
 [[ $status -eq 3 ]] && exit 0

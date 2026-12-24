@@ -1,2 +1,3 @@
-# This repository keeps its own README when upstream merges (scripts/ci).
+# This repository keeps its own README and funding links when upstream merges (scripts/ci).
 README.md merge=ours
+.github/funding.yml merge=ours
