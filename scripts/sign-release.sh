@@ -8,14 +8,14 @@
 # as the build does, since each Echo only takes its own.
 #
 # The private key stays outside the repository, in
-# ~/.config/biscuit-ota/release-key.pem unless BISCUIT_OTA_KEY says otherwise.
+# ~/.config/lidar-ota/release-key.pem unless LIDAR_OTA_KEY says otherwise.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-KEY="${BISCUIT_OTA_KEY:-$HOME/.config/biscuit-ota/release-key.pem}"
+KEY="${LIDAR_OTA_KEY:-$HOME/.config/lidar-ota/release-key.pem}"
 
 [[ $# -eq 1 && -f "$1" ]] || { echo "usage: $0 <release.zip>" >&2; exit 2; }
-[[ -f "$KEY" ]] || { echo "ERROR: no private key at $KEY (set BISCUIT_OTA_KEY)" >&2; exit 1; }
+[[ -f "$KEY" ]] || { echo "ERROR: no private key at $KEY (set LIDAR_OTA_KEY)" >&2; exit 1; }
 
 case "$(basename "$1")" in
   *biscuit*.zip|*donut*.zip|*lidar*.zip) PUBLIC="$REPO_ROOT/common/dot/ota/release-key.pem" ;;

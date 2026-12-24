@@ -17,6 +17,10 @@ A LineageOS 18.1 (Android 11) image for the 2nd generation Echo Plus (`lidar`), 
 | Zigbee | `lidar-zigbee` starts the radio's own firmware at boot. It never writes to the radio |
 | Wi-Fi and Bluetooth | The Echo Plus's own calibration files |
 
+## Names that say biscuit
+
+This device is `lidar`. `biscuit` is the Echo Dot (2nd gen), which the shared service for Echos without a screen was first written for. Kiosk Satellite finds that service by its exact names, such as `com.amazon.biscuit.service` and `ro.biscuit.ota`, so they stay as they are here. The light ring daemon, the sensor HAL and the `biscuit_service` command come from the same shared code.
+
 ## Before you start
 
 - The Echo unlocked, with TWRP 3.7.0_9-0 in its `swdl` partition.
