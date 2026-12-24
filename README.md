@@ -6,59 +6,58 @@
   </picture>
 </h1>
 
-> [!NOTE]
-> This is the **Echo Plus (2nd gen)** (`lidar`) port of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite). Start with [its guide](docs/echo-plus-2nd-gen.md). For every other Echo, use jxlarrea's repository and its releases. The rest of this page is from there.
+<p align="center">
+<a href="https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite/releases"><img src="https://img.shields.io/github/v/release/TRusselo/lineageos-echo-plus-2-kiosk-satellite?label=Echo%20Plus%20(2nd%20gen)" alt="Echo Plus (2nd gen) release"></a>
+</p>
 
-LineageOS 18.1 (Android 11) images for Amazon Echo devices, tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Echo Shows run the full Kiosk Satellite experience on their screens. The Echo Dot has no screen, so it runs Kiosk Satellite headless as a voice satellite, intercom and speaker. The images for the MT8163 Echos are built from one shared base, [R0rt1z2](https://github.com/R0rt1z2)'s LineageOS 18.1 port in [amazon-oss](https://github.com/amazon-oss). The Echo Show 8 (2nd gen) has a different chip and runs this repository's own port. Every image has the Kiosk Satellite Edition layer on top.
+A LineageOS 18.1 (Android 11) image for the Amazon Echo Plus (2nd gen), tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Echo has no screen, so it runs Kiosk Satellite headless as a voice satellite, intercom and speaker. It is a port of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite), which has images for the Echo Dot and the Echo Show. For any other Echo, use that repository.
+
+> [!WARNING]
+> The image has not been tested on hardware yet.
 
 <div align="center">
 
 | Device | Codename | Model |
 | --- | --- | --- |
-| [Echo Dot (2nd gen)](docs/echo-dot.md) | `biscuit` | RS03QR |
-| [Echo Dot (3rd gen)](docs/echo-dot-3rd-gen.md) | `donut` | D9N29T |
 | [Echo Plus (2nd gen)](docs/echo-plus-2nd-gen.md) | `lidar` | L9D29R |
-| [Echo Show 5 (1st gen)](docs/echo-show-5-1st-gen.md) | `checkers` | H23K37 |
-| [Echo Show 5 (2nd gen)](docs/echo-show-5.md) | `cronos` | C76N8S |
-| [Echo Show 8 (1st gen)](docs/echo-show-8.md) | `crown` | C7H6N3 |
-| [Echo Show 8 (2nd gen)](docs/echo-show-8-2nd-gen.md) | `athena` | A8H3N2 |
 
 </div>
 
-Each image leaves out what Kiosk Satellite never uses on that device, installs Kiosk Satellite on its first boot with every permission it needs and installs new releases of the image from this repository. The device's guide lists everything its image does.
+The image leaves out what Kiosk Satellite never uses on this device, installs Kiosk Satellite on its first boot with every permission it needs and installs new releases of the image from this repository. The [guide](docs/echo-plus-2nd-gen.md) lists everything the image does.
 
 ## Installing
 
-1. **Unlock the device and install TWRP.** [Unlocking](docs/unlocking.md) covers each device. [Getting into TWRP](docs/twrp.md) covers starting TWRP and checking its version.
-2. **Install the image** with the steps in the device's guide.
+1. **Unlock the Echo and install TWRP.** [Unlocking](docs/echo-plus-2nd-gen-unlocking.md) covers both, and starting TWRP.
+2. **Install the image** with the steps in the [guide](docs/echo-plus-2nd-gen.md#installing).
 
-The images come from the [releases](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases). Each release is for one device, with the device in its title and its codename in its tag, such as **Echo Dot (2nd gen) 2026.10.6** tagged `biscuit-2026.10.6`. The device's guide links its releases.
+The images come from the [releases](https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite/releases), tagged with the codename, such as `lidar-2026.12.1`.
 
 ## Updating
 
-Once a device runs its image, the image installs new releases over the air. Home Assistant shows a new release on the device's **Firmware** update entity. Kiosk Satellite shows it in its remote admin. The device's guide covers the details. An Echo on a network without Internet access can [update from your own server](docs/offline-updates.md).
+Once the Echo runs the image, the image installs new releases over the air. Home Assistant shows a new release on the device's **Firmware** update entity. Kiosk Satellite shows it in its remote admin. The [guide](docs/echo-plus-2nd-gen.md#updating) covers the details. An Echo on a network without Internet access can [update from your own server](docs/offline-updates.md).
 
 ## Building
 
-See [Building](docs/building.md). Builds run in Docker from one LineageOS 18.1 tree for every device.
+See [Building](docs/echo-plus-2nd-gen-building.md). Builds run in Docker from one LineageOS 18.1 tree.
 
-## Thank you for your support
+## Related repositories
 
-Thank you to everyone who supports my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.
+| Repository | What it has |
+| --- | --- |
+| [echo-plus-2-fastboot-twrp](https://github.com/TRusselo/echo-plus-2-fastboot-twrp) | The unlock, fastboot and TWRP |
+| [echo-plus-2-lineageos-kernel](https://github.com/TRusselo/echo-plus-2-lineageos-kernel) | The kernel |
+| [lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite) | Upstream, for the Echo Dot and the Echo Show |
 
-<p align="center">
-<a href="https://buymeacoffee.com/jxlarrea"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
-</p
+This repository keeps upstream's files for its other devices so that upstream's releases merge cleanly. It makes no images for them.
 
 ## Credits
 
-- [R0rt1z2](https://github.com/R0rt1z2), for the LineageOS 18.1 port for the MT8163 Echos in [amazon-oss](https://github.com/amazon-oss) that the MT8163 images build on, the Echo Show 5 (2nd gen) and the Echo Show 8 (1st gen) included. Also for amonet on the Echo Dot and the Echo Shows with its TWRP and for the saiyaku unlock and TWRP on the Echo Show 8 (2nd gen).
-- [hkfuertes](https://github.com/hkfuertes), for the [CM14.1 port](https://github.com/hkfuertes/amazon_device_biscuit) of the Echo Dot. BiscuitService, the light ring daemon, the audio route and the light sensor HAL came from it.
-- [meiser79](https://github.com/meiser79), who brought the Echo Dot up on LineageOS 18.1 first. [Their port](https://github.com/meiser79/android_device_amazon_biscuit) guided the Echo Dot image.
-- xyz and k4y0z for amonet and its first Echo Dot port. k4y0z also made `fastbrick` with R0rt1z2.
-- [bboe](https://github.com/bboe) for [firebreak](https://github.com/bboe/firebreak).
+- [jxlarrea](https://github.com/jxlarrea), for Kiosk Satellite, the Echo Dot (3rd gen) image this one is a port of, the Kiosk Satellite Edition layer and these docs, which follow the upstream ones. You can support that work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea).
+- [R0rt1z2](https://github.com/R0rt1z2), for [kaeru](https://github.com/R0rt1z2/kaeru) and [kamakiri](https://github.com/R0rt1z2/kamakiri), which the unlock builds on, and the LineageOS 18.1 work in [amazon-oss](https://github.com/amazon-oss).
+- [Tripton](https://github.com/Tripton), for [echo-plus-2-root](https://github.com/Tripton/echo-plus-2-root) and finding the USB contacts.
+- [hkfuertes](https://github.com/hkfuertes), for the [CM14.1 port](https://github.com/hkfuertes/amazon_device_biscuit) of the Echo Dot, which BiscuitService, the light ring daemon and the light sensor HAL came from.
 
-[Credits](docs/credits.md) records what each one's work brought to this repository.
+[Credits](docs/credits.md) records what each one's work brought to upstream's images.
 
 ## License
 
