@@ -35,10 +35,12 @@ On one Echo Plus (2nd gen) on 2026-12-23, with a build of the first image instal
 | Wi-Fi | Joined a 5 GHz network at 866 Mbps, and again by itself after a restart |
 | Bluetooth | Turns on. Pairing and playing not tried |
 | Light ring | The volume overlay reaches the ring's driver |
-| Light sensor | Reads and changes. Only tried in the dark |
+| Light sensor | No usable reading yet. The TSL2540 answers with its chip ID, but counts 0, even with the light ring at full white |
 | Zigbee | The control lines are in the state that runs the radio's firmware. Joining a network not tried |
 | Kiosk Satellite | Installed itself, became device owner and serves its remote admin |
-| Buttons, privacy button, line out jack | Not tried |
+| Volume up, volume down, Action and mute buttons | Work |
+| adb over Wi-Fi | Connects as root, and again about 24 seconds after a restart |
+| Line out jack | Not tried |
 | Slot A, system updates | Not tried |
 
 ## Names that say biscuit
