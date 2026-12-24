@@ -112,7 +112,7 @@ static const struct mixer_setting kMixerSettings[] = {
  * the jack and "MFP Gpio Mute" for the speaker, which its HAL sets in code.
  * Both are needed: the first moves the codec's output between the amplifier
  * and the jack, the second is the amplifier's mute, on from power-up. The
- * amplifier is muted before anything else changes and unmuted last.
+ * mute goes on before anything else changes. update_amp() takes it off.
  */
 static const struct mixer_setting kJackInSettings[] = {
         {"MFP Gpio Mute", "On", 0},
@@ -128,6 +128,7 @@ static const struct mixer_setting kJackInSettings[] = {
 };
 
 static const struct mixer_setting kJackOutSettings[] = {
+        {"MFP Gpio Mute", "On", 0},
         {"HPL Output Mixer L_DAC Switch", NULL, 0},
         {"HPR Output Mixer R_DAC Switch", NULL, 0},
         {"HP DAC Playback Switch", NULL, 0},
@@ -136,8 +137,10 @@ static const struct mixer_setting kJackOutSettings[] = {
         {"LO DAC Playback Switch", NULL, 1},
         {"Audio_DacMux_Setting", NULL, 1},
         {"Ext_Speaker_Amp_Switch", NULL, 1},
-        {"MFP Gpio Mute", "Off", 0},
 };
+
+static const struct mixer_setting kAmpOnSettings[] = {{"MFP Gpio Mute", "Off", 0}};
+static const struct mixer_setting kAmpOffSettings[] = {{"MFP Gpio Mute", "On", 0}};
 
 /*
  * The codec's filter coefficients for each output, from Fire OS's
@@ -219,6 +222,30 @@ static void apply_mixer_settings(const struct mixer_setting* settings, size_t co
 
 #define SETTINGS(x) (x), sizeof(x) / sizeof((x)[0])
 
+/*
+ * The amplifier hisses when it is open with nothing playing, so it is open
+ * only while the speaker plays. A mute set through the control stays until
+ * the control takes it off: the codec driver does not undo it by itself.
+ */
+static pthread_mutex_t amp_lock = PTHREAD_MUTEX_INITIALIZER;
+static bool amp_playing;
+static bool amp_jack;
+
+static void update_amp_locked(void) {
+    if (amp_playing && !amp_jack) {
+        apply_mixer_settings(SETTINGS(kAmpOnSettings));
+    } else {
+        apply_mixer_settings(SETTINGS(kAmpOffSettings));
+    }
+}
+
+static void set_amp_playing(bool playing) {
+    pthread_mutex_lock(&amp_lock);
+    amp_playing = playing;
+    update_amp_locked();
+    pthread_mutex_unlock(&amp_lock);
+}
+
 /* The kernel's jack detection: 0 with nothing plugged in. */
 #define JACK_STATE "/sys/class/switch/h2w/state"
 
@@ -241,13 +268,17 @@ static void* jack_thread(void* arg __unused) {
 
         if (now != plugged) {
             ALOGI("line out %s", now ? "plugged in, the speaker is off" : "unplugged");
+            pthread_mutex_lock(&amp_lock);
+            amp_jack = now;
             if (now) {
                 apply_mixer_settings(SETTINGS(kJackInSettings));
                 apply_filter(kJackFilter);
             } else {
                 apply_filter(kSpeakerFilter);
                 apply_mixer_settings(SETTINGS(kJackOutSettings));
+                update_amp_locked();
             }
+            pthread_mutex_unlock(&amp_lock);
             plugged = now;
         }
         usleep(500000);
@@ -310,6 +341,8 @@ static int out_standby(struct audio_stream* stream) {
 
     pthread_mutex_lock(&out->lock);
     if (out->pcm) {
+        /* While the codec still plays, so that its stop is not heard. */
+        set_amp_playing(false);
         pcm_close(out->pcm);
         out->pcm = NULL;
     }
@@ -367,6 +400,13 @@ static ssize_t out_write(struct audio_stream_out* stream, const void* buffer, si
             if (out->pcm) pcm_close(out->pcm);
             out->pcm = NULL;
             ret = -ENODEV;
+        } else {
+            /* Start the codec on silence and open the amplifier after it. */
+            static const int16_t silence[OUT_PERIOD * 2 * OUT_CHANNELS];
+
+            ret = pcm_write(out->pcm, silence, sizeof(silence));
+            if (ret != 0) ALOGW("speaker start failed: %s", pcm_get_error(out->pcm));
+            set_amp_playing(true);
         }
     }
     if (out->pcm) {
