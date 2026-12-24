@@ -46,6 +46,7 @@ See [Building](docs/echo-plus-2nd-gen-building.md). Builds run in Docker from on
 | --- | --- |
 | [echo-plus-2-fastboot-twrp](https://github.com/TRusselo/echo-plus-2-fastboot-twrp) | The unlock, fastboot and TWRP |
 | [echo-plus-2-lineageos-kernel](https://github.com/TRusselo/echo-plus-2-lineageos-kernel) | The kernel |
+| [echo-zigbee-router](https://github.com/TRusselo/echo-zigbee-router) | A Kiosk Satellite plugin that pairs the Echo's Zigbee radio as a router |
 | [lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite) | Upstream, for the Echo Dot and the Echo Show |
 
 This repository keeps upstream's files for its other devices so that upstream's releases merge cleanly. It makes no images for them.

@@ -227,6 +227,17 @@ To see whether the radio was started, run:
 adb logcat -d -s lidar-zigbee
 ```
 
+#### Pairing as a router
+
+The [Echo Zigbee router](https://github.com/TRusselo/echo-zigbee-router) plugin for Kiosk Satellite pairs the radio with your Zigbee network, so the Echo works as a router and extends it. It needs matching router firmware on the radio, which is not published yet. With other firmware the plugin says that the radio does not answer.
+
+1. Open **Settings > Plugin Manager** in Kiosk Satellite and turn on **Enable Plugins**.
+2. Choose **Add plugin**, paste `https://github.com/TRusselo/echo-zigbee-router` and choose **Preview**.
+3. Review the plugin and choose **Trust and install**.
+4. Open the plugin's page in Kiosk Satellite's remote admin and choose **Pair**.
+
+With Zigbee2MQTT and Home Assistant's MQTT integration, **Pair** also opens joining for 4 minutes. With another Zigbee hub, open joining there first. **Remove** makes the Echo leave its network. The plugin's [README](https://github.com/TRusselo/echo-zigbee-router#readme) covers its settings.
+
 ### Time
 
 - **Network time.** Android sets the clock over NTP from `time.android.com` at every boot and once a day after that. To use another NTP server, such as your router or a time server on your network, set its name or IP address:
