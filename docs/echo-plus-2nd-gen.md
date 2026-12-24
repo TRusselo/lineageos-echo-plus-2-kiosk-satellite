@@ -37,7 +37,7 @@ On one Echo Plus (2nd gen) on 2026-12-23, with a build of the first image instal
 | Light ring | The volume overlay reaches the ring's driver |
 | Light sensor | Follows the light. Tested with the Echo upside down, so the sensor faced the table and read about 4 lux at most. How accurate it is right side up is not known yet |
 | Speaker when idle | The amplifier is muted after a start. In the first image it was open until the first sound, which gave a quiet static |
-| Zigbee | With router firmware that takes commands, the radio answers through `lidar-zigbeed`, and leaves its network when asked. Paired with Zigbee2MQTT from the [Echo Zigbee router](https://github.com/TRusselo/echo-zigbee-router) plugin, where it shows as `lidar-router` |
+| Zigbee | With router firmware that takes commands, the radio answers through `lidar-zigbeed`, and leaves its network when asked. Paired with Zigbee2MQTT from the [Echo Zigbee router](https://github.com/TRusselo/echo-zigbee-router) plugin, where it shows as `lidar-router`. After a restart it is back on its network by itself |
 | Installing over an earlier build | Keeps the Wi-Fi, the time zone and Kiosk Satellite. TWRP started a second time after the install, and one more `adb reboot` started Android |
 | Kiosk Satellite | Installed itself, became device owner and serves its remote admin |
 | Volume up, volume down, Action and mute buttons | Work |
