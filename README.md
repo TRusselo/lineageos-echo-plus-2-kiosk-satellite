@@ -13,7 +13,7 @@
 A LineageOS 18.1 (Android 11) image for the Amazon Echo Plus (2nd gen), tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Echo has no screen, so it runs Kiosk Satellite headless as a voice satellite, intercom and speaker. It is a port of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite), which has images for the Echo Dot and the Echo Show. For any other Echo, use that repository.
 
 > [!WARNING]
-> The image has not been tested on hardware yet.
+> This is a new image, tested on one Echo so far. [What was tested](docs/echo-plus-2nd-gen.md#what-was-tested) lists what works and what nobody has tried yet.
 
 <div align="center">
 

@@ -5,7 +5,7 @@ A LineageOS 18.1 (Android 11) image for the 2nd generation Echo Plus (`lidar`), 
 It is a port of [jxlarrea](https://github.com/jxlarrea)'s [Echo Dot (3rd gen) image](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/blob/main/docs/echo-dot-3rd-gen.md), which has the same MT8167 chip and the same MT7668 Wi-Fi and Bluetooth. The kernel is [echo-plus-2-lineageos-kernel](https://github.com/TRusselo/echo-plus-2-lineageos-kernel).
 
 > [!WARNING]
-> This image has not been tested on hardware yet. This guide describes what it is built to do.
+> This is a new image, tested on one Echo so far. [What was tested](#what-was-tested) lists what works and what nobody has tried yet.
 
 > [!CAUTION]
 > The image is only for the Echo Plus (2nd gen), model L9D29R, codename `lidar`. It does not work on the Echo Plus (1st gen) or the Echo (2nd gen). Check the model number on the bottom of the Echo first.
@@ -23,6 +23,23 @@ It is a port of [jxlarrea](https://github.com/jxlarrea)'s [Echo Dot (3rd gen) im
 - **A Zigbee radio that runs its own firmware.** After power-on the radio waits in its bootloader. The image starts its firmware at every boot and never writes to it. See [Zigbee](#zigbee).
 - **A light sensor.** Kiosk Satellite gets the room's light level in lux.
 - **Steady Wi-Fi.** Android keeps the access point it joined instead of moving between mesh nodes or scanning while connected, with Wi-Fi power saving off. See [Network](#network).
+
+## What was tested
+
+On one Echo Plus (2nd gen) on 2026-12-23, with a build of the first image installed to slot B from TWRP 3.7.0_9-0:
+
+| Part | Result |
+| --- | --- |
+| First boot and a restart | Android was up about 30 seconds after each |
+| Speaker and microphones | A 1 kHz tone from the speaker reached all seven microphones, at least 70 dB over silence |
+| Wi-Fi | Joined a 5 GHz network at 866 Mbps, and again by itself after a restart |
+| Bluetooth | Turns on. Pairing and playing not tried |
+| Light ring | The volume overlay reaches the ring's driver |
+| Light sensor | Reads and changes. Only tried in the dark |
+| Zigbee | The control lines are in the state that runs the radio's firmware. Joining a network not tried |
+| Kiosk Satellite | Installed itself, became device owner and serves its remote admin |
+| Buttons, privacy button, line out jack | Not tried |
+| Slot A, system updates | Not tried |
 
 ## Names that say biscuit
 
