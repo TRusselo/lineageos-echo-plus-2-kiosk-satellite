@@ -36,8 +36,9 @@ On one Echo Plus (2nd gen) on 2026-12-23, with a build of the first image instal
 | Bluetooth | Turns on. Pairing and playing not tried |
 | Light ring | The volume overlay reaches the ring's driver |
 | Light sensor | Follows the light, but reads far too low (about 1 lux at most so far). The driver does not use the calibration for the cover yet |
-| Speaker when idle | The first image left the amplifier open after a start, which gave a quiet static until the first sound. Fixed in the audio HAL, which now opens it only while something plays. Tried on the Echo, not yet in an installed image |
-| Zigbee | The control lines are in the state that runs the radio's firmware. Joining a network not tried |
+| Speaker when idle | The amplifier is muted after a start. In the first image it was open until the first sound, which gave a quiet static |
+| Zigbee | With router firmware that takes commands, the radio answers through `lidar-zigbeed`, and leaves its network when asked. Joining not tried |
+| Installing over an earlier build | Keeps the Wi-Fi, the time zone and Kiosk Satellite. TWRP started a second time after the install, and one more `adb reboot` started Android |
 | Kiosk Satellite | Installed itself, became device owner and serves its remote admin |
 | Volume up, volume down, Action and mute buttons | Work |
 | adb over Wi-Fi | Connects as root, and again about 24 seconds after a restart |
