@@ -3,14 +3,15 @@
 
 usage: scripts/check-lidar-boot.py <ota zip> <packed kernel>
 
-The load addresses are the stock boot image's. The kernel has to be the
+The load addresses are the stock boot image's. There is no second stage, so
+its address does not matter. The kernel has to be the
 packed one, byte for byte, and the image has to fit the partition.
 """
 import struct
 import sys
 import zipfile
 
-ADDRESSES = {"kernel": 0x40080000, "ramdisk": 0x44000000, "second": 0x40F00000, "tags": 0x4E000000}
+ADDRESSES = {"kernel": 0x40080000, "ramdisk": 0x44000000, "tags": 0x4E000000}
 PARTITION = 16 * 1024 * 1024
 # The kernel keeps its crash log here, and a ramdisk loaded over it stops the boot.
 RESERVED = 0x44400000
@@ -22,9 +23,9 @@ def main() -> int:
     with open(sys.argv[2], "rb") as f:
         kernel = f.read()
     problems = []
-    (size, kernel_at, ramdisk_size, ramdisk_at, second_size, second_at, tags_at, page,
+    (size, kernel_at, ramdisk_size, ramdisk_at, second_size, _, tags_at, page,
      version, _) = struct.unpack_from("<10I", boot, 8)
-    found = {"kernel": kernel_at, "ramdisk": ramdisk_at, "second": second_at, "tags": tags_at}
+    found = {"kernel": kernel_at, "ramdisk": ramdisk_at, "tags": tags_at}
     if boot[:8] != b"ANDROID!" or page != 2048 or version != 0 or second_size:
         problems.append("not a version 0 boot image with 2048 byte pages")
     problems += [f"{name} loads at {found[name]:#x}, not {want:#x}"

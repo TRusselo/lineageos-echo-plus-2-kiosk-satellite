@@ -23,6 +23,9 @@ default:
   image:
     name: lineage-echo-plus-2-build:latest
     pull_policy: if-not-present
+  # The checkout belongs to the runner, the jobs run as the image's builder.
+  before_script:
+    - git config --global --add safe.directory '*'
 
 stages: [build, publish]
 
