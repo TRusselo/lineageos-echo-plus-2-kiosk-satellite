@@ -43,7 +43,8 @@ On one Echo Plus (2nd gen) on 2026-12-23, with a build of the first image instal
 | Volume up, volume down, Action and mute buttons | Work |
 | adb over Wi-Fi | Connects as root, and again about 24 seconds after a restart |
 | Line out jack | Not tried |
-| Slot A, system updates | Not tried |
+| Slot A | Installed after slot B, in place of Fire OS. Starts, with the Wi-Fi, Kiosk Satellite and the Zigbee network as they were |
+| System updates | Not tried |
 
 ## Names that say biscuit
 
