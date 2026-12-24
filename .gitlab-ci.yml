@@ -1,0 +1,55 @@
+# Follows upstream's donut releases: merge, build lidar, check, sign and
+# publish on GitHub, with no step by hand. It runs on a schedule or when
+# started by hand, never for a push or a merge request.
+#
+# Start it with FORCE=1 to release changes made here without a new upstream
+# release. PUBLISH=0 stops after the checks.
+#
+# Runner tags: lidar-build has the source tree and build output at
+# /work/workspace. lidar-publish has the finished images at
+# /work/workspace/releases and the signing key, read-only, at /keys. The build
+# runs upstream's code, so it never gets the key or the GitHub token.
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && ($CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api")
+
+variables:
+  GIT_DEPTH: "0"
+  ECHO_WORKSPACE: /work/workspace
+  RELEASES: /work/workspace/releases
+
+default:
+  image:
+    name: lineage-echo-plus-2-build:latest
+    pull_policy: if-not-present
+
+stages: [build, publish]
+
+build:
+  stage: build
+  tags: [lidar-build]
+  resource_group: lidar-tree
+  timeout: 12h
+  script:
+    - umask 022
+    - git config user.name "Tristyn Russelo"
+    - git config user.email "1154815+TRusselo@users.noreply.github.com"
+    - scripts/ci/build-release.sh
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [release.env, build-tail.log]
+    reports:
+      dotenv: release.env
+
+publish:
+  stage: publish
+  tags: [lidar-publish]
+  resource_group: lidar-tree
+  timeout: 2h
+  environment: release
+  rules:
+    - if: $PUBLISH != "0"
+  script:
+    - scripts/ci/publish-release.sh

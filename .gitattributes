@@ -1,0 +1,2 @@
+# This repository keeps its own README when upstream merges (scripts/ci).
+README.md merge=ours

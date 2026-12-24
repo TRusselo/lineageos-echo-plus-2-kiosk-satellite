@@ -23,3 +23,4 @@ test:
 	bash tests/test-echo-system-update.sh
 	bash tests/test-device-layers.sh
 	python3 tests/test_lidar_kernel.py
+	python3 tests/test_ci_release.py
