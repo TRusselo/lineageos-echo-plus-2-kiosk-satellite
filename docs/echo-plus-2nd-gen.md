@@ -229,7 +229,7 @@ adb logcat -d -s lidar-zigbee
 
 #### Pairing as a router
 
-The [Echo Zigbee router](https://github.com/TRusselo/echo-zigbee-router) plugin for Kiosk Satellite pairs the radio with your Zigbee network, so the Echo works as a router and extends it. It needs matching router firmware on the radio, which is not published yet. With other firmware the plugin says that the radio does not answer.
+The [Echo Zigbee router](https://github.com/TRusselo/echo-zigbee-router) plugin for Kiosk Satellite pairs the radio with your Zigbee network, so the Echo works as a router and extends it. It needs matching router firmware on the radio, which you [build and upload yourself](https://github.com/TRusselo/echo-zigbee-router/tree/main/firmware) with Silicon Labs' free SDK. With other firmware the plugin says that the radio does not answer.
 
 1. Open **Settings > Plugin Manager** in Kiosk Satellite and turn on **Enable Plugins**.
 2. Choose **Add plugin**, paste `https://github.com/TRusselo/echo-zigbee-router` and choose **Preview**.
