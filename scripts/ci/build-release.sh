@@ -30,6 +30,10 @@ release="$(REPO_ROOT=. DEVICE=lidar release_version)"
 
 make test
 
+# Another device's pipeline can build in the same tree. One at a time.
+exec 9>"$ECHO_WORKSPACE/tree.lock"
+flock 9
+
 # The tree only needs a sync when upstream moved a pinned project.
 pins="$(sha256sum manifest/lock.xml | cut -d' ' -f1)"
 if [[ "$(cat "$ECHO_WORKSPACE/synced-lock" 2>/dev/null || true)" != "$pins" ]]; then
