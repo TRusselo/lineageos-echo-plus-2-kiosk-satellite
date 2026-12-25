@@ -27,7 +27,7 @@ default:
   before_script:
     - git config --global --add safe.directory '*'
 
-stages: [build, publish]
+stages: [build, publish, lenovo]
 
 build:
   stage: build
@@ -56,3 +56,16 @@ publish:
     - if: $PUBLISH != "0"
   script:
     - scripts/ci/publish-release.sh
+
+# The Lenovo Smart Display 8's image follows the same upstream and builds in
+# the same tree, so its pipeline starts when this one is done, whatever came
+# of it. It cannot fail this one, and gets none of its variables.
+lenovo:
+  stage: lenovo
+  when: always
+  allow_failure: true
+  inherit:
+    variables: false
+  trigger:
+    project: dur-p/lineageos-lenovo-smart-display-kiosk-satellite
+    branch: main
