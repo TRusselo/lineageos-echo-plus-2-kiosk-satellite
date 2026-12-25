@@ -7,7 +7,11 @@ The unlock and its TWRP live in their own repository, [echo-plus-2-fastboot-twrp
 
 ## Unlocking
 
-1. **Connect the Echo over USB.** It has no USB port. [Connect the Echo](https://github.com/Tripton/echo-plus-2-root#connect-the-echo) in Tripton's echo-plus-2-root shows the contacts: `TM4` is D+, `TM5` is D− and `TM37` is ground. Power the Echo from its own supply and leave USB's red power wire disconnected.
+1. **Connect the Echo over USB.** It has no USB port. [Connect the Echo](https://github.com/Tripton/echo-plus-2-root#connect-the-echo) in Tripton's echo-plus-2-root shows the contacts: `TM4` is D+, `TM5` is D− and `TM37` is ground. Power the Echo from its own supply and leave USB's red power wire disconnected. When soldering, solder paste keeps each joint balled on its own pad instead of bridging to the adjacent contacts.
+
+   ![Echo board test pads — TM4, TM5 and TM37 marked](physical-access.png)
+
+   *Green = `TM4` (D+), white = `TM5` (D−), black = `TM37` (ground). Wiring reference: [Tripton/echo-plus-2-root](https://github.com/Tripton/echo-plus-2-root#connect-the-echo) (Apache-2.0).*
 2. **Back up the whole storage**, then flash the unlock with the steps under [Install](https://github.com/TRusselo/echo-plus-2-fastboot-twrp#install). The Echo then starts an unlocked fastboot and shows a rainbow on the light ring.
 3. **Flash TWRP** to the `swdl` partition, as [TWRP](https://github.com/TRusselo/echo-plus-2-fastboot-twrp/blob/master/docs/TWRP.md) describes.
 
