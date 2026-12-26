@@ -86,6 +86,49 @@ The unlock lives in the bootloader, the preloader and the partitions that hold T
 </details>
 
 <details>
+<summary><h2 id="echo-dot-5th-gen">Echo Dot (5th gen)</h2></summary>
+
+Use [Gamer92000](https://github.com/Gamer92000)'s [firebreak fork](https://github.com/Gamer92000/firebreak) (`gamer-firebreak`) to unlock the Echo Dot (5th gen). It unlocks the MT8519 bootloader and installs headless TWRP 3.7.0_9-0 into slot B (`boot_b` and `uboot_b`), which is what the image needs.
+
+> [!CAUTION]
+> The unlock and the image are only for the Echo Dot (5th gen) without a clock display, model C2N6L4, codename `cannoli`. Check the model number on the bottom of the Dot before you open it.
+
+> [!WARNING]
+> The Echo Dot (5th gen) has no USB port on the outside. To unlock it, you have to open the Dot and solder a USB data cable to test pads on its board. Leave the USB data cable connected after the unlock so you can reach TWRP and adb over USB.
+
+> [!IMPORTANT]
+> Do not set up the Dot in the Alexa app before you unlock it. If it gets on Wi-Fi, Fire OS can update to a build the unlock does not support.
+
+Run `gamer-firebreak` with `uv`:
+
+```sh
+uvx gamer-firebreak@latest unlock
+```
+
+Follow each prompt it prints. The unlock installs TWRP 3.7.0_9-0 in slot B and keeps backups of the factory partitions on your computer. The image only writes slot A (`system_a` and `boot_a`) and never writes slot B (`boot_b` or `uboot_b`) or the preloader. Do not overwrite slot B with other tools either.
+
+</details>
+
+<details>
+<summary><h2 id="echo-2nd-gen">Echo (2nd gen)</h2></summary>
+
+Use [R0rt1z2](https://github.com/R0rt1z2)'s amonet package for the Echo (2nd gen). R0rt1z2's [XDA thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-2nd-gen-2017-radar.4801290/) has the package, the requirements and every step. It installs TWRP 3.7.0_9-0, which is what the image needs.
+
+> [!CAUTION]
+> The unlock and the image are only for the Echo (2nd gen) released in 2017, model XC56PY, codename `radar`. Check the model number on the bottom of the Echo before you start.
+
+> [!IMPORTANT]
+> Do not set up the Echo in the Alexa app before you unlock it. If it gets on Wi-Fi, Fire OS can update to a build the unlock does not support. Check the thread for the supported builds first.
+
+This page does not repeat the procedure. Follow the thread itself and ask there if something is unclear.
+
+Keep the USB connection you made for the unlock. TWRP is only reachable over USB, so installing the image needs it too.
+
+The unlock lives in the bootloader, the preloader and the partitions that hold TWRP. The image never writes them. Do not write them with other tools either.
+
+</details>
+
+<details>
 <summary><h2 id="echo-show-5-1st-gen">Echo Show 5 (1st gen)</h2></summary>
 
 Use [R0rt1z2](https://github.com/R0rt1z2)'s amonet 2 package for the Echo Show 5 (1st gen), linked from R0rt1z2's [XDA thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-1st-gen-2019-checkers.4762900/). Its `fastbrick` script unlocks the Show over USB and writes TWRP 3.7.0_9-0, which is what the image needs.

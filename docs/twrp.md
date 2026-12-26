@@ -1,6 +1,6 @@
 # Getting into TWRP
 
-Every image installs from the TWRP that comes with the device's amonet. [Unlocking](unlocking.md) installs both. This page covers the Echo Dot (2nd gen), both Echo Show 5 generations and the Echo Show 8 (1st gen).
+Every image installs from the TWRP that comes with the device's amonet. [Unlocking](unlocking.md) installs both. This page covers every device this repository has an image for.
 
 ## Echo Dot (2nd gen)
 
@@ -99,6 +99,76 @@ adb shell bcbtool set_active b
 After switching, reboot into TWRP and run `get_active` again before installing. The installer checks that TWRP points at the active slot and stops with `assert failed` if it does not.
 
 TWRP is in a partition of its own, outside both slots. The image never writes it, the bootloader or the partition table. If a slot does not boot after an install, start TWRP, switch to the other slot with `bcbtool set_active` and reboot.
+
+## Echo Dot (5th gen)
+
+The image installs from TWRP 3.7.0_9-0 in slot B, the recovery that `gamer-firebreak` installs during unlock.
+
+### Starting TWRP
+
+On the Echo Dot (5th gen), slot A holds LineageOS and slot B holds TWRP (`boot_b` and `uboot_b`). `adb reboot recovery` does not start slot B. Instead, switch the active slot in `ubi0:misc` to slot B from Android and reboot, with no need to unplug power:
+
+```sh
+adb shell su 0 cannoli-ubi set-slot b
+adb reboot
+```
+
+Within about half a minute, `adb devices -l` lists the Dot as `recovery`.
+
+If slot A does not boot, use `gamer-firebreak` over USB to tell the preloader to start slot B (`select-b.img`).
+
+### Checking the version
+
+```sh
+adb shell getprop ro.twrp.version
+```
+
+It must print `3.7.0_9-0`.
+
+### Returning to slot A from TWRP
+
+Installing the image from TWRP with the steps in the [Echo Dot (5th gen) guide](echo-dot-5th-gen.md#installing) automatically sets slot A active before you run `adb reboot`. To switch back to slot A from TWRP without installing a zip, extract `cannoli-ubi` from a release zip into `/tmp` and run `/tmp/cannoli-ubi set-slot a`, then `adb reboot`.
+
+The image and its over-the-air updater never write `boot_b` or `uboot_b`, so TWRP remains in slot B permanently.
+
+## Echo (2nd gen)
+
+The image installs from TWRP 3.7.0_9-0, the recovery that comes with R0rt1z2's unlock.
+
+### Starting TWRP
+
+If the Echo is running, connect it over USB and run:
+
+```sh
+adb reboot recovery
+```
+
+Within about half a minute, `adb devices -l` lists the Echo as `recovery`. The light ring is white while TWRP runs.
+
+If the Echo does not boot, unplug its power, hold the **+** button and plug it back in. That starts TWRP. If `adb devices -l` does not list TWRP either, R0rt1z2's [XDA thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-2nd-gen-2017-radar.4801290/) covers repairing an Echo from outside Android.
+
+TWRP has no screen on the Echo. Everything runs over `adb shell`. The `twrp` command does what its buttons would on a phone, such as `twrp install` and `twrp wipe`.
+
+### Checking the version
+
+```sh
+adb shell getprop ro.twrp.version
+```
+
+It must print `3.7.0_9-0`.
+
+### The two slots
+
+The Echo has two slots, A and B, but its bootloader starts slot A whichever slot is active. The [installation](echo-2nd-gen.md#installing) installs the image into slot A. These commands show and switch the active slot from TWRP:
+
+```sh
+adb shell bcbtool get_active
+adb shell bcbtool set_active a
+```
+
+After switching, reboot into TWRP and run `get_active` again before installing. TWRP installs into the active slot. The installer stops with `assert failed` if TWRP does not point at it. With slot B active, the image lands in slot B, where the bootloader never starts it.
+
+TWRP is in a partition of its own, outside both slots. The image never writes it, the bootloader or the partition table.
 
 ## Echo Show 5 (1st gen)
 

@@ -2,7 +2,7 @@
 # Sign an Echo release zip for system updates: writes <zip>.sig, a
 # SHA256withRSA signature that the Echo checks against the public key its
 # image ships before it installs the zip. That is BiscuitService and
-# common/dot/ota/release-key.pem on the Echo Dots, EchoService and
+# common/dot/ota/release-key.pem on the Echo and the Echo Dots, EchoService and
 # common/ota/release-key.pem on the Echo Shows. A release without the .sig
 # is only installed by hand. Name the zip with the device's codename in it,
 # as the build does, since each Echo only takes its own.
@@ -18,10 +18,10 @@ KEY="${LIDAR_OTA_KEY:-$HOME/.config/lidar-ota/release-key.pem}"
 [[ -f "$KEY" ]] || { echo "ERROR: no private key at $KEY (set LIDAR_OTA_KEY)" >&2; exit 1; }
 
 case "$(basename "$1")" in
-  *biscuit*.zip|*donut*.zip|*lidar*.zip) PUBLIC="$REPO_ROOT/common/dot/ota/release-key.pem" ;;
+  *biscuit*.zip|*cannoli*.zip|*donut*.zip|*lidar*.zip|*radar*.zip) PUBLIC="$REPO_ROOT/common/dot/ota/release-key.pem" ;;
   *athena*.zip|*checkers*.zip|*cronos*.zip|*crown*.zip) PUBLIC="$REPO_ROOT/common/ota/release-key.pem" ;;
   *)
-    echo "ERROR: name the zip with the device's codename (athena, biscuit, checkers, cronos, crown, donut or lidar)" >&2
+    echo "ERROR: name the zip with the device's codename (athena, biscuit, cannoli, checkers, cronos, crown, donut, lidar or radar)" >&2
     exit 1
     ;;
 esac

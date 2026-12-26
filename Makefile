@@ -1,4 +1,4 @@
-DEVICES := crown cronos checkers athena biscuit donut lidar
+DEVICES := crown cronos checkers athena biscuit donut radar cannoli lidar
 
 .PHONY: sync docker stage test check $(DEVICES)
 
@@ -24,3 +24,4 @@ test:
 	bash tests/test-device-layers.sh
 	python3 tests/test_lidar_kernel.py
 	python3 tests/test_ci_release.py
+	bash tests/test-pryond.sh

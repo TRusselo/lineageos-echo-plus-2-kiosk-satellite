@@ -66,6 +66,8 @@ device_name() {
     athena) echo "Echo Show 8 (2nd gen)" ;;
     donut) echo "Echo Dot (3rd gen)" ;;
     lidar) echo "Echo Plus (2nd gen)" ;;
+    radar) echo "Echo (2nd gen)" ;;
+    cannoli) echo "Echo Dot (5th gen)" ;;
   esac
 }
 

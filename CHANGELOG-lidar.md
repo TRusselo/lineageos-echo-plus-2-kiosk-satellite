@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Plus (2nd gen) (`lidar`) image are documented here.
 
+## Unreleased
+
+### Updated
+- Everything in upstream's [donut-2026.12.5](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases/tag/donut-2026.12.5) that applies to the Echo Plus (2nd gen). The Echo Dot's new 4-microphone beamforming is not in it: it is made for that Echo's microphones.
+
 ## 2026.12.1 - 2026-12-24
 
 ### Added

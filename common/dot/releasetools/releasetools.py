@@ -28,6 +28,7 @@ _NAMES = {
     "biscuit": "amonet v2 TWRP on the Echo Dot (2nd gen)",
     "donut": "TWRP 3.7.0_9-0 on the Echo Dot (3rd gen)",
     "lidar": "TWRP 3.7.0_9-0 on the Echo Plus (2nd gen)",
+    "radar": "TWRP 3.7.0_9-0 on the Echo (2nd gen)",
 }
 
 _SLOT_ASSERTION = (
