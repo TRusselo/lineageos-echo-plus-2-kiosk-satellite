@@ -652,16 +652,22 @@ final class SystemUpdate {
         }
     }
 
-    /** 2026.10.3 as {2026, 10, 3}. A -dev build counts as the release it follows. */
+    /**
+     * 2026.12.8-r2, this project's second build of upstream's 2026.12.8, as
+     * {2026, 12, 8, 2}, and 2026.12.5 as {2026, 12, 5, 0}. A -dev build
+     * counts as the release it follows.
+     */
     static int[] parseVersion(String version) {
         if (version == null) return null;
-        int dash = version.indexOf('-');
-        if (dash >= 0) version = version.substring(0, dash);
-        String[] parts = version.split("\\.");
+        String[] words = version.split("-", -1);
+        String[] parts = words[0].split("\\.");
         if (parts.length != 3) return null;
-        int[] result = new int[3];
+        int[] result = new int[4];
         try {
             for (int i = 0; i < 3; i++) result[i] = Integer.parseInt(parts[i]);
+            if (words.length > 1 && words[1].matches("r[0-9]+")) {
+                result[3] = Integer.parseInt(words[1].substring(1));
+            }
         } catch (NumberFormatException e) {
             return null;
         }
@@ -669,7 +675,7 @@ final class SystemUpdate {
     }
 
     static int compare(int[] a, int[] b) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 4; i++) {
             if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1;
         }
         return 0;

@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Plus (2nd gen) (`lidar`) image are documented here.
 
+## Unreleased
+
+### Changed
+- **Release numbers follow upstream's.** A release has the number of upstream's Echo Dot (3rd gen) release in it and a count of the builds of it here: 2026.12.5-r1 is the first with 2026.12.5, 2026.12.5-r2 the next. The Echo's updater knows this order.
+
 ## 2026.12.2 - 2026-12-26
 
 ### From upstream's [donut-2026.12.5](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases/tag/donut-2026.12.5)

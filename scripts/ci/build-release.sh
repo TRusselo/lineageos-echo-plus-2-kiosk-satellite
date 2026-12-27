@@ -26,7 +26,7 @@ scripts/ci/follow-upstream.sh || status=$?
 
 eval "$(sed -n '/^release_version()/,/^}/p' scripts/build.sh)"
 release="$(REPO_ROOT=. DEVICE=lidar release_version)"
-[[ "$release" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]+$ ]] || { echo "ERROR: odd release: $release" >&2; exit 1; }
+[[ "$release" =~ ^[0-9]{4}\.[0-9]{1,2}\.[0-9]+-r[0-9]+$ ]] || { echo "ERROR: odd release: $release" >&2; exit 1; }
 
 # The wake word test builds with the source tree's jsoncpp: the image has none.
 LINEAGE_TREE="$ECHO_WORKSPACE/lineage-18.1" make test

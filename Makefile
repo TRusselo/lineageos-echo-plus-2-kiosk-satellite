@@ -24,4 +24,5 @@ test:
 	bash tests/test-device-layers.sh
 	python3 tests/test_lidar_kernel.py
 	python3 tests/test_ci_release.py
+	python3 tests/test_release_order.py
 	bash tests/test-pryond.sh

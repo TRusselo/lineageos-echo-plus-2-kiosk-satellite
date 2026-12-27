@@ -2,6 +2,7 @@
 """The release pipeline: donut's changes reach lidar's copy of its files, a
 clash stops, and each release gets the next version."""
 import importlib.util
+import re
 import subprocess
 import tempfile
 import unittest
@@ -79,19 +80,36 @@ class PortDonut(unittest.TestCase):
 
 
 class NextRelease(unittest.TestCase):
-    def test_versions(self):
-        first = "# L\n\nIntro.\n\n## Unreleased\n\n### Added\n- x\n"
-        text, release = version.release(first, "2026-12-23", "donut-2026.12.4")
-        self.assertEqual(release, "2026.12.1")
-        self.assertIn("## 2026.12.1 - 2026-12-23\n", text)
+    """A release has the number of the upstream release in it, and -r1, -r2 for each build of it here."""
+
+    def test_a_new_upstream_release_starts_at_r1(self):
+        first = "# L\n\nIntro.\n\n## Unreleased\n\n### Added\n- x\n\n## 2026.12.2 - 2026-12-26\n\n- old\n"
+        text, release = version.release(first, "2026-12-30", "donut-2026.12.9", True)
+        self.assertEqual(release, "2026.12.9-r1")
+        self.assertIn("## 2026.12.9-r1 - 2026-12-30\n", text)
         self.assertNotIn("Unreleased", text)
-        self.assertIn("- x\n", text)
-        text, release = version.release(text, "2026-12-30", "donut-2026.12.5")
-        self.assertEqual(release, "2026.12.2")
-        self.assertLess(text.index("2026.12.2"), text.index("2026.12.1"))
-        self.assertIn("donut-2026.12.5", version.notes(text))
-        self.assertNotIn("- x", version.notes(text))
-        self.assertEqual(version.release(text, "2027-01-02", "")[1], "2027.01.1")
+        self.assertIn("donut-2026.12.9", version.notes(text))
+        self.assertIn("- x\n", version.notes(text))
+        self.assertNotIn("- old", version.notes(text))
+
+    def test_our_own_changes_count_up(self):
+        text = "# L\n\n## 2026.12.5 - 2026-12-27\n\n- old\n"
+        for want in ["2026.12.8-r1", "2026.12.8-r2"] + [f"2026.12.8-r{n}" for n in range(3, 12)]:
+            text, release = version.release(text, "2027-01-02", "donut-2026.12.8", False)
+            self.assertEqual(release, want)
+            self.assertNotIn("upstream", version.notes(text))
+        self.assertEqual(version.release(text, "2027-01-02", "donut-2026.12.80", True)[1], "2026.12.80-r1")
+
+    def test_a_release_needs_an_upstream_number(self):
+        with self.assertRaises(ValueError):
+            version.release("# L\n", "2027-01-02", "", False)
+
+    def test_the_build_takes_these_numbers_only(self):
+        pattern = re.search(r'"\$release" =~ (\S+) \]\]', (CI / "build-release.sh").read_text())[1]
+        self.assertTrue(re.search(pattern, "2026.12.8-r1") and re.search(pattern, "2026.12.8-r12"))
+        for odd in ("2026.12.8", "2026.12.8-r1-dev", "2026.12.8-1", "2026.12.8-r"):
+            self.assertFalse(re.search(pattern, odd), odd)
+
 
 
 DONUT_LOG = """# Echo Dot (3rd gen) changelog
@@ -170,7 +188,7 @@ class UpstreamChanges(unittest.TestCase):
         self.assertEqual("- Nothing in it changes this Echo.\n", text)
 
     def test_the_release_carries_them(self):
-        text, _ = version.release("# L\n\n## Unreleased\n\n### Fixed\n- ours\n", "2026-12-28", "donut-2026.12.9", self.changes())
+        text, _ = version.release("# L\n\n## Unreleased\n\n### Fixed\n- ours\n", "2026-12-28", "donut-2026.12.9", True, self.changes())
         notes = version.notes(text)
         self.assertIn("### From upstream's [donut-2026.12.9](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/"
                       "releases/tag/donut-2026.12.9)\n- Added: ", notes)

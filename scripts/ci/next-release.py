@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Give CHANGELOG-lidar.md its next release, or print a release's notes.
 
-usage: scripts/ci/next-release.py release <upstream tag or ""> [<upstream tag that was in before>]
+usage: scripts/ci/next-release.py release <new upstream tag or ""> <upstream tag that was in before>
        scripts/ci/next-release.py notes
 
-Releases are numbered per month, as upstream's: 2026.12.1, 2026.12.2.
+A release has the number of the upstream release in it and -r with a count of
+the builds of it here: 2026.12.8-r1, 2026.12.8-r2, then 2026.12.9-r1. The r
+is for Home Assistant, which puts a plain -10 before -9.
 
 Upstream's changes come from its changelog of the Echo Dot (3rd gen), donut.
 """
@@ -57,12 +59,15 @@ def upstream_changes(donut: str, biscuit: str, old: str, new: str) -> str:
     return "".join(taken) or "- Nothing in it changes this Echo.\n"
 
 
-def release(text: str, date: str, upstream: str, changes: str = ""):
-    year, month, _ = date.split("-")
-    used = [int(n) for n in re.findall(rf"^## {year}\.{month}\.(\d+)\b", text, re.M)]
-    number = f"{year}.{month}.{max(used, default=0) + 1}"
+def release(text: str, date: str, upstream: str, new: bool, changes: str = ""):
+    """upstream is the release that is in, new says whether this release brings it."""
+    base = upstream.rpartition("-")[2]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", base):
+        raise ValueError(f"no upstream release to number after: {upstream!r}")
+    used = [int(n) for n in re.findall(rf"^## {re.escape(base)}-r(\d+) ", text, re.M)]
+    number = f"{base}-r{max(used, default=0) + 1}"
     heading = f"## {number} - {date}\n"
-    if upstream:
+    if new:
         heading += (f"\n### From upstream's [{upstream}]({UPSTREAM}/releases/tag/{upstream})\n"
                     + (changes or "- Everything in it that applies to the Echo Plus (2nd gen).\n"))
     if re.search(r"^## Unreleased\n", text, re.M):
@@ -80,14 +85,14 @@ def notes(text: str) -> str:
 def main() -> None:
     if sys.argv[1:] == ["notes"]:
         print(notes(CHANGELOG.read_text()), end="")
-    elif len(sys.argv) in (3, 4) and sys.argv[1] == "release":
-        tag, old = (sys.argv[2:] + [""])[:2]
+    elif len(sys.argv) == 4 and sys.argv[1] == "release":
+        tag, old = sys.argv[2:]
         changes = ""
         if tag and old:
             donut, biscuit = (Path(f"CHANGELOG-{name}.md") for name in ("donut", "biscuit"))
             if donut.exists() and biscuit.exists():
                 changes = upstream_changes(donut.read_text(), biscuit.read_text(), old, tag)
-        text, number = release(CHANGELOG.read_text(), datetime.date.today().isoformat(), tag, changes)
+        text, number = release(CHANGELOG.read_text(), datetime.date.today().isoformat(), tag or old, bool(tag), changes)
         CHANGELOG.write_text(text)
         print(number)
     else:
