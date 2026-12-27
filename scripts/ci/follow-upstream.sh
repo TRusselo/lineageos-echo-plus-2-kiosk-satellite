@@ -19,6 +19,9 @@ newest="$(git for-each-ref --format='%(refname:lstrip=2)' --sort=-v:refname 'ref
 [[ -n "$newest" ]] || { echo "ERROR: upstream has no donut release" >&2; exit 1; }
 commit="$(git rev-parse "refs/upstream/$newest^{commit}")"
 
+# The newest one that is already in, to list only what is new.
+previous="$(git for-each-ref --merged HEAD --format='%(refname:lstrip=2)' --sort=-v:refname 'refs/upstream/donut-*' | head -n 1)"
+
 tag=""
 if git merge-base --is-ancestor "$commit" HEAD; then
   if [[ "${FORCE:-0}" != 1 ]]; then
@@ -38,7 +41,7 @@ else
   python3 scripts/ci/port-donut.py "$base" "$commit"
 fi
 
-release="$(python3 scripts/ci/next-release.py release "$tag")"
+release="$(python3 scripts/ci/next-release.py release "$tag" "$previous")"
 git add -A
 git commit -q -m "Release $release for the Echo Plus (2nd gen)${tag:+ with upstream $tag}"
 echo "Release $release${tag:+ with $tag}"

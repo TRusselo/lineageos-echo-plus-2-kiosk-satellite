@@ -94,5 +94,94 @@ class NextRelease(unittest.TestCase):
         self.assertEqual(version.release(text, "2027-01-02", "")[1], "2027.01.1")
 
 
+DONUT_LOG = """# Echo Dot (3rd gen) changelog
+
+Intro.
+
+## 2026.12.9 - 2026-12-28
+
+### Added
+- **Names resolve** ([#79](https://github.com/u/r/issues/79)). The Dot asks an Echo Dot. See [Network](docs/echo-dot-3rd-gen.md#network).
+### Fixed
+- **The camera of this chip** ([#101](https://github.com/u/r/issues/101)). MediaTek.
+
+## 2026.12.8 - 2026-12-25
+
+### Fixed
+- **The Dot never sleeps.** A wake lock.
+
+### Changed
+- **The guide explains DNS.** Text.
+
+## 2026.12.7 - 2026-12-23
+
+### Fixed
+- **Already in.** Text.
+"""
+BISCUIT_LOG = """# Echo Dot (2nd gen) changelog
+
+## 2026.12.6 - 2026-12-28
+
+### Added
+- **Names now resolve** ([#79](https://github.com/u/r/issues/79)). Text.
+
+## 2026.12.5 - 2026-12-25
+
+### Fixed
+- **The Dot never sleeps.** A wake lock.
+- **Already in.** Text.
+
+### Changed
+- **The guide explains DNS.** Text.
+"""
+
+
+class UpstreamChanges(unittest.TestCase):
+    """What upstream changed since the donut release that was in before. An entry is taken whole when the Echo Dot
+    (2nd gen), which has another chip, has it too."""
+
+    def changes(self, old="donut-2026.12.7", new="donut-2026.12.9"):
+        return version.upstream_changes(DONUT_LOG, BISCUIT_LOG, old, new)
+
+    def test_shared_changes_are_imported_from_every_release_in_between(self):
+        text = self.changes()
+        self.assertIn("- Added: **Names resolve** ", text)
+        self.assertIn("- Fixed: **The Echo never sleeps.** A wake lock.\n", text)
+        self.assertNotIn("Already in", text)
+
+    def test_a_change_for_the_echo_is_only_named(self):
+        text = self.changes()
+        self.assertNotIn("MediaTek", text)
+        self.assertIn("- Made for the Echo Dot (3rd gen), and carried over only where this Echo has the same parts: The camera of this chip.\n", text)
+
+    def test_guide_changes_are_left_out(self):
+        self.assertNotIn("DNS", self.changes())
+
+    def test_the_text_fits_the_echo_and_its_links_work(self):
+        text = self.changes()
+        self.assertIn("The Echo asks an Echo Dot.", text)
+        self.assertIn("](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/blob/main/docs/echo-dot-3rd-gen.md#network)", text)
+
+    def test_only_up_to_the_release_that_is_merged(self):
+        self.assertNotIn("Names resolve", self.changes(new="donut-2026.12.8"))
+
+    def test_a_release_without_anything_shared_says_so(self):
+        text = version.upstream_changes(DONUT_LOG, BISCUIT_LOG, "donut-2026.12.9", "donut-2026.12.9")
+        self.assertEqual("- Nothing in it changes this Echo.\n", text)
+
+    def test_the_release_carries_them(self):
+        text, _ = version.release("# L\n\n## Unreleased\n\n### Fixed\n- ours\n", "2026-12-28", "donut-2026.12.9", self.changes())
+        notes = version.notes(text)
+        self.assertIn("### From upstream's [donut-2026.12.9](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/"
+                      "releases/tag/donut-2026.12.9)\n- Added: ", notes)
+        self.assertIn("- ours\n", notes)
+        self.assertNotIn("Everything in upstream", notes)
+
+    def test_the_pipeline_passes_the_release_that_was_in_before(self):
+        script = (CI / "follow-upstream.sh").read_text()
+        self.assertLess(script.index("--merged HEAD"), script.index("git merge -q"))
+        self.assertIn('next-release.py release "$tag" "$previous"', script)
+
+
 if __name__ == "__main__":
     unittest.main()
