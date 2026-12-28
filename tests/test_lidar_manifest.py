@@ -20,7 +20,7 @@ class Manifest(unittest.TestCase):
         self.assertEqual(rom["device"], "Echo Plus (2nd gen)")
         repository = "https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite"
         self.assertEqual(rom["repository"], repository)
-        guide = rom["guideUrl"].removeprefix(repository + "/blob/main/")
+        guide = rom["guideUrl"].replace(repository + "/blob/main/", "")
         self.assertTrue((ROOT / guide).is_file(), guide)
 
     def test_the_version_is_the_one_the_updater_compares(self):
