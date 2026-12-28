@@ -25,4 +25,5 @@ test:
 	python3 tests/test_lidar_kernel.py
 	python3 tests/test_ci_release.py
 	python3 tests/test_release_order.py
+	python3 tests/test_lidar_manifest.py
 	bash tests/test-pryond.sh

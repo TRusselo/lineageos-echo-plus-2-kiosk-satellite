@@ -297,7 +297,7 @@ case "$DEVICE" in
     fi
     if [[ "$DEVICE" == lidar ]]; then
       must_have "lib/modules/wlan_mt76x8_sdio_prealloc\.ko$" "lib/modules/btmtksdio\.ko$" \
-        "vendor/bin/lidar-zigbee$" "vendor/bin/lidar-btmac$"
+        "vendor/bin/lidar-zigbee$" "vendor/bin/lidar-btmac$" "etc/kiosk-satellite/rom\.json$"
       # Its own calibration, not another Echo's.
       while IFS=: read -r source destination sha size; do
         [[ -z "$source" || "$source" == \#* ]] && continue

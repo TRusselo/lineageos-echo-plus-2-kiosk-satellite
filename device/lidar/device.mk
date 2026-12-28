@@ -18,3 +18,8 @@ LOCAL_PATH := device/kiosk-satellite/lidar
 # System updates are downloaded to /data: this Echo's /cache holds 27 MB.
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.biscuit.ota.dir=/data/biscuit-ota
+
+# What Kiosk Satellite calls this image and links as its source, instead of
+# upstream's (https://kiosksatellite.com/docs/custom-roms/).
+PRODUCT_COPY_FILES += \
+    device/kiosk-satellite/lidar/rom.json:$(TARGET_COPY_OUT_SYSTEM)/etc/kiosk-satellite/rom.json

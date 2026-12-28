@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "rom": {
+    "id": "echo-plus-2-lineage",
+    "name": "LineageOS for the Echo Plus (2nd gen)",
+    "device": "Echo Plus (2nd gen)",
+    "versionProperty": "ro.biscuit.release",
+    "maintainer": "TRusselo",
+    "maintainerUrl": "https://github.com/TRusselo",
+    "repository": "https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite",
+    "guideUrl": "https://github.com/TRusselo/lineageos-echo-plus-2-kiosk-satellite/blob/main/docs/echo-plus-2nd-gen.md",
+    "license": "Apache-2.0"
+  },
+  "hardware": {
+    "hasBattery": false,
+    "fixedMicCapture": true
+  }
+}
