@@ -27,7 +27,7 @@ default:
   before_script:
     - git config --global --add safe.directory '*'
 
-stages: [build, publish, lenovo]
+stages: [build, publish, lenovo, clock]
 
 build:
   stage: build
@@ -68,4 +68,16 @@ lenovo:
     variables: false
   trigger:
     project: dur-p/lineageos-lenovo-smart-display-kiosk-satellite
+    branch: main
+
+# The Lenovo Smart Clock's image does the same, on its own terms: it follows
+# upstream's crown releases and waits for the tree while another build has it.
+clock:
+  stage: clock
+  when: always
+  allow_failure: true
+  inherit:
+    variables: false
+  trigger:
+    project: dur-p/lineageos-lenovo-smart-clock-kiosk-satellite
     branch: main
