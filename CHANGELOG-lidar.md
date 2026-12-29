@@ -2,7 +2,7 @@
 
 All notable changes to the Echo Plus (2nd gen) (`lidar`) image are documented here.
 
-## Unreleased
+## 2026.12.5-r1 - 2026-12-29
 
 ### Changed
 - **Release numbers follow upstream's.** A release has the number of upstream's Echo Dot (3rd gen) release in it and a count of the builds of it here: 2026.12.5-r1 is the first with 2026.12.5, 2026.12.5-r2 the next. The Echo's updater knows this order.
