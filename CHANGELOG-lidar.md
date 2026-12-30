@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Plus (2nd gen) (`lidar`) image are documented here.
 
+## 2026.12.6-r1 - 2026-12-30
+
+### From upstream's [donut-2026.12.6](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases/tag/donut-2026.12.6)
+- Fixed: **Bluetooth LE iBeacon broadcasting and offloaded BLE scan filtering.** The Bluetooth stack was built with Android 11's `BLE_VND_INCLUDED` flag off, so `HCI_BLE_VENDOR_CAP` (`0xFD53`) was never queried and `isMultipleAdvertisementSupported()` always returned `false`. `BLE_VND_INCLUDED` and Bluetooth 5 advertising set count reporting are now enabled, exposing the controller's multi-advertising slots for iBeacon broadcasting in Kiosk Satellite as well as offloaded BLE scan filters and RPA offloading for the Bluetooth proxy.
+
 ## 2026.12.5-r1 - 2026-12-29
 
 ### Changed

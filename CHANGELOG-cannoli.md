@@ -2,6 +2,35 @@
 
 All notable changes to the Echo Dot (5th gen) (`cannoli`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Dot (3rd gen)](CHANGELOG-donut.md), [Echo (2nd gen)](CHANGELOG-radar.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
+## 2026.12.6 - 2026-12-29
+
+### Fixed
+- **Bluetooth LE iBeacon broadcasting and offloaded BLE scan filtering.** The Bluetooth stack was built with Android 11's `BLE_VND_INCLUDED` flag off, so `HCI_BLE_VENDOR_CAP` (`0xFD53`) was never queried and `isMultipleAdvertisementSupported()` always returned `false`. `BLE_VND_INCLUDED` and Bluetooth 5 advertising set count reporting are now enabled, exposing the controller's multi-advertising slots for iBeacon broadcasting in Kiosk Satellite as well as offloaded BLE scan filters and RPA offloading for the Bluetooth proxy.
+
+### Changed
+- **The unlocking and TWRP guides use `gamer-firebreak` from a git checkout** ([#118](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/118)). `gamer-firebreak` is not published on PyPI, its command entry point is `firebreak` and unlocking the Echo Dot (5th gen) requires `--device cannoli`. [Unlocking](docs/unlocking.md#echo-dot-5th-gen) now clones `Gamer92000/gamer-firebreak` and runs `uv run firebreak unlock --device cannoli` while [Getting into TWRP](docs/twrp.md#echo-dot-5th-gen) documents starting TWRP in slot B by holding **+** while plugging power back in as well as switching slots from LineageOS with `adb root`.
+
+## 2026.12.5 - 2026-12-28
+
+### Fixed
+- **Malformed or unmounted `ubi0:cache` volumes automatically clear and reformat during system updates and on boot ([#116](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/discussions/116)).** Units installed from Fire OS on `2026.12.1`, `2026.12.2` or `2026.12.3` wrote an incomplete 1-level UBIFS LPT onto the 20-LEB `cache` volume on first boot before `2026.12.4`'s `ubifs_create_dflt_lpt()` fix, leaving `ubi0:cache` non-empty and unmounted across reboots so system updates failed with `cannot create /cache/biscuit-ota`. `cannoli-ubi apply-ota` now clears `ubi0:cache` before rebooting whenever `ubi0:cache` fails to mount during an update and `init.mt8519.rc` runs `cannoli-ubi ensure-cache` right after `mount_all` to clear and reformat `ubi0:cache` (with a 16 MiB `tmpfs` fallback) if `/cache` is still unmounted on boot.
+
+## 2026.12.4 - 2026-12-27
+
+### Fixed
+- **Units with Winbond `W25N04LWZEIG` SPI-NAND flash attach `ubi0` and boot completely after runtime PM autosuspend ([#110](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/110)).** In Amazon's 6.5.7.1 GPL kernel source, `nand_chip_spi_resume()` wrote the block-unlock mask (`0x7C`) to `dev->feature.config.addr` (`0xB0`) instead of `dev->feature.protect.addr` (`0xA0`) whenever `11018000.nfi` woke from its 50 ms runtime PM autosuspend. On Winbond `W25N04LWZEIG` bit 3 of `0xB0` is the `BUF` mode bit, so clearing `0x7C` switched the chip from Page Buffer Read Mode into Continuous Read Mode where `0x6B` Quad Read omits the 256-byte spare area holding MediaTek NFI's BCH-24 ECC parity, causing every page read in `ubi_init` to fail with `-EBADMSG` (`-74`). `nand_chip_spi_resume()` now writes the unlock mask to `dev->feature.protect.addr` (`0xA0`), matching Fire OS 6.5.7.5 (`8349`).
+- **Auto-formatting small UBI volumes such as `cache` (`20` LEBs) builds the full UBIFS LPT height.** `ubifs_create_dflt_lpt()` previously stopped adding `nnode` levels as soon as a level reached one node rather than building all `c->lpt_hght` levels required when `max_leb_cnt` is raised to `2048`, preventing freshly cleared `cache` volumes from mounting on first boot.
+
+## 2026.12.3 - 2026-12-26
+
+### Fixed
+- **Units with Winbond `W25N04LWZEIG` SPI-NAND flash boot instead of rebooting during early kernel startup ([#110](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/110)).** Newer Echo Dot (5th gen) boards (`board_id` `0660241410028421`, `productid2` `0xEF,6`) populate a Winbond `W25N04LWZEIG` 512 MB SPI-NAND chip (`JEDEC ID` `ef b2 23`), which Amazon added to `nandx` after the 6.5.7.1 GPL kernel drop. Without that entry in `spi_nand[]`, `nand_detect_device()` fell through to `nand_spi_read_param_page()` before `nfi->sector_size` was configured and panicked at `0.27s` into boot. The kernel now includes Fire OS 6.5.7.5's `W25N04LWZEIG` descriptor and guards unformatted parameter-page reads.
+
+## 2026.12.2 - 2026-12-26
+
+### Fixed
+- **Kiosk Satellite self-updates free `/mnt/vendor/ks-updates` RAM before package parsing and no longer hit Android's 30-second integrity timeout.** While updating Kiosk Satellite with `pryond` and Bluetooth proxy active, keeping the downloaded ~100 MB APK in `/mnt/vendor/ks-updates` (`tmpfs`) after copying it into `PackageInstaller` filled `zram` swap, slowed `PackageParser2` past `AppIntegrityManager`'s 30-second timeout (`INSTALL_FAILED_VERIFICATION_FAILURE`) and left the ~100 MB file pinned in RAM afterward. `PackageInstallerSession` now empties `/mnt/vendor/ks-updates` as soon as a session is sealed or destroyed, and `PackageManagerService` skips AOSP's rule-less `AppIntegrityManager` re-parse on compressed UBIFS NAND devices while still verifying APK signing certificates normally.
+
 ## 2026.12.1 - 2026-12-25
 
 ### Added
